@@ -4,7 +4,7 @@
   "title": "TransportStatus",
   "domain": "mobility",
   "type": "object",
-  "description": "A status report on a LogisticUnit or a ShipmentRequest during transport, as in the GS1 Transport Status Notification: what happened, when and where, and the estimated time of arrival. Any party involved can report, so reports from different parties can be compared. Changed only by the party that reported it.",
+  "description": "A status report on a LogisticUnit or a ShipmentRequest during transport, as in the GS1 Transport Status Notification: what happened, when and where, and the estimated time of arrival. Any party involved can report, so reports from different parties can be compared. An estimate computed by a system carries its provenance and confidence. Changed only by the party that reported it.",
   "properties": {
     "id": {
       "type": "string",
@@ -43,6 +43,28 @@
       "type": "string",
       "description": "Estimated time of arrival at the destination (GS1 EANCOM transport status: arrival date/time, estimated).",
       "format": "date-time"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Where the estimate comes from. Required when a system computed `estimatedArrival` rather than a person stating it.",
+      "properties": {
+        "generator": {
+          "type": "string",
+          "description": "The system or model that computed the estimate, e.g. \"carrier planning system\".",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "description": "How sure the system is of the estimate, from 0 (not at all) to 1 (certain).",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "generator",
+        "confidence"
+      ],
+      "additionalProperties": false
     },
     "metadata": {
       "type": "object",

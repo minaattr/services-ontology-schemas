@@ -113,12 +113,12 @@
         },
         "pricingBasis": {
           "type": "string",
-          "description": "UCUM code of what `unitPrice` is per, e.g. \"h\" (hour), \"km\", \"t\" (tonne), or \"1\" (once: per shipment, container or milestone).",
+          "description": "UCUM code of what `unitPrice` is per, e.g. \"1\" (once: per shipment, container or milestone), \"h\" (hour), \"d\" (day), \"km\", \"[mi_i]\" (mile), \"t\" (tonne).",
           "minLength": 1
         },
         "quantity": {
           "type": "object",
-          "description": "Agreed number of units, in the same unit as `pricingBasis`. Leave out when the number is measured during transport, e.g. hours or kilometres actually used.",
+          "description": "Agreed number of units. Its unit must be the same as `pricingBasis`. Leave out when the number is measured during transport, e.g. hours or kilometres actually used.",
           "properties": {
             "value": {
               "type": "number",
@@ -127,7 +127,7 @@
             },
             "unit": {
               "type": "string",
-              "description": "UCUM code of the unit, the same as `pricingBasis`.",
+              "description": "UCUM code of the unit; must equal `pricingBasis`.",
               "minLength": 1
             }
           },
@@ -144,7 +144,297 @@
         "unitPrice",
         "pricingBasis"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "1"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "h"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "h"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "d"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "km"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "km"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "[mi_i]"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "[mi_i]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "[nmi_i]"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "[nmi_i]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "kg"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "kg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "t"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "t"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "[lb_av]"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "[lb_av]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "m3"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "m3"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "L"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "L"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pricingBasis": {
+                "const": "m"
+              }
+            },
+            "required": [
+              "pricingBasis",
+              "quantity"
+            ]
+          },
+          "then": {
+            "properties": {
+              "quantity": {
+                "properties": {
+                  "unit": {
+                    "const": "m"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "location": {
       "type": "object",
